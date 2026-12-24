@@ -1,0 +1,71 @@
+{
+  "eos_id": "eos9p57",
+  "slug": "crem-grow",
+  "task": "Sampling",
+  "subtask": "Generation",
+  "status": "pointers_only",
+  "caveat": "Nothing was trained. The fragments come from the original 2020 CReM database (ChEMBL 22, SCScore up to 2), which the authors no longer offer. Their Zenodo databases, such as chembl22_sa2, are different files. The copy in this model's checkpoints is the one it uses.",
+  "licence_note": "The fragments come from ChEMBL compounds, so the ChEMBL terms are recorded. The authors' page gave no licence for this file. Their newer databases on Zenodo are marked CC-BY-4.0.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "libraries": [
+    {
+      "name": "crem-chembl22-sc2",
+      "status": "pointer",
+      "dataset_role": "fragment-library",
+      "dataset": "CReM fragment database replacements02_sc2.db (CReM 0.2), made by the CReM authors from ChEMBL 22 compounds with a synthetic complexity score (SCScore) of 2 or less",
+      "reason_code": "in_checkpoints",
+      "reason": "SQLite file of 720,871,424 bytes (721 MB), already in this model's public checkpoints as replacements02_sc2.db. It holds pairs of a fragment and its chemical context, not a list of molecules.",
+      "dataset_url": "https://eosvc-models-public.s3.amazonaws.com/eos9p57/model/checkpoints/replacements02_sc2.db",
+      "copied_from": "eos4q1a",
+      "data_license": "CC-BY-SA-3.0",
+      "data_license_source": "https://chembl.gitbook.io/chembl-interface-documentation/about#data-licensing",
+      "data_license_basis": "database-terms",
+      "evidence": "model/framework/code/main.py opens checkpoints/replacements02_sc2.db with crem grow_mol. Checkpoint sha256 ffb410847c1feb73f90909811018a1a052ec586438a65587fd7ae42b927544a4, the same as in eos4q1a; both S3 copies have the ETag c2a46cc574fcad73a28929402353e791-86. The CReM page archived on 2020-11-25 defines the file: https://web.archive.org/web/20201125111110/http://www.qsar4u.com/pages/crem.php. Size and table columns compared with chembl22_sa2.db.gz of Zenodo 16909329: they differ. Method: Polishchuk 2020, doi:10.1186/s13321-020-00431-w",
+      "confidence": "high",
+      "note": "Rows (fragment and context pairs): 904,243 at radius 1, 1,025,008 at radius 2 and 1,157,441 at radius 3. The model uses the CReM GROW defaults: radius 3 and fragments of 1 or 2 heavy atoms, so only a small part of the radius 3 table can be added to a molecule. The number of source compounds is not published for this file: the paper gives 27,916 compounds for its own SCScore set, but with 951,993 pairs at radius 3, so it is not the same build. The original download (qsar4u.com/files/cremdb/replacements02_sc2.db.gz) now returns error 403."
+    }
+  ],
+  "approvals": [
+    {
+      "gate": "data",
+      "decision": "pointer to checkpoints copy",
+      "by": "GemmaTuron",
+      "date": "2026-12-03",
+      "note": "approved in batch review"
+    },
+    {
+      "gate": "mapping",
+      "decision": "ok",
+      "by": "GemmaTuron",
+      "date": "2026-12-03",
+      "note": "fragment-library; approved in batch review"
+    },
+    {
+      "gate": "licence",
+      "decision": "CC-BY-SA-3.0",
+      "by": "GemmaTuron",
+      "date": "2026-12-03",
+      "note": "as eos4q1a; approved in batch review"
+    },
+    {
+      "gate": "bucket",
+      "decision": "public",
+      "by": "GemmaTuron",
+      "date": "2026-12-03"
+    },
+    {
+      "gate": "upload",
+      "decision": "upload and push",
+      "by": "GemmaTuron",
+      "date": "2026-12-03"
+    }
+  ],
+  "migration": {
+    "from": "December 2026 collection record (README, provenance.csv and an older training_data.json)",
+    "collected": "December 2026",
+    "converted": "2026-12-24"
+  }
+}
